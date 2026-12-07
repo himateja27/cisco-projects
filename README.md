@@ -21,6 +21,7 @@ Supply a valid `X-Request-ID` header to correlate a request with its structured 
 ## Verify
 
 ```bash
+cd NetPulse-Hands-on-4
 python -m pytest -q
 ```
 
