@@ -1,6 +1,6 @@
-# NetPulse Hands-on 4
+# NetPulse Hands-on 5
 
-A beginner-friendly modular FastAPI network-monitoring exercise with SQLite persistence and safe structured request logging. It keeps the route, service, repository, and event layers from earlier hands-on projects and does not contact real devices.
+A beginner-friendly modular FastAPI network-monitoring exercise with SQLite persistence, safe structured request logging, and a React + Vite dashboard (plain JavaScript/JSX) in `frontend/`. It keeps the route, service, repository, and event layers from earlier hands-on projects and does not contact real devices.
 
 ## Setup
 
@@ -21,6 +21,18 @@ python -m uvicorn app.main:app --reload
 Open `http://127.0.0.1:8000/docs` for Swagger UI and `http://127.0.0.1:8000/openapi.json` for the generated OpenAPI document. FastAPI builds that document from route declarations and Pydantic models.
 
 Uvicorn is the ASGI server, while `app.main:app` is the FastAPI ASGI application. ASGI supports asynchronous endpoints such as the simulated probe. The database CRUD routes are synchronous, so FastAPI can run their synchronous SQLAlchemy work in its worker thread pool. The probe route is asynchronous, but its synchronous existence check runs in a sync dependency before the probe `await`; that avoids making the SQLite lookup directly on the event loop. WSGI is the older, primarily synchronous Python web interface.
+
+## Dashboard
+
+With the API running, start the dashboard in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite dev server proxies `/api` requests to FastAPI on port 8000. The dashboard lists devices and shows total, online, and offline counts.
 
 ## Persistence and transactions
 
@@ -87,6 +99,7 @@ The response header and the `device_status_changed`, `offline_alert_created`, an
 python -m pytest -q
 python -m examples.async_probe_demo
 python -m examples.sqlite_crud_demo
+(cd frontend && npm run build)
 ```
 
 The async demo compares sequential and concurrent probes. The SQLite CRUD demo demonstrates Create, Read, Update, and Delete using only a temporary database; the public API intentionally has no DELETE endpoint.
