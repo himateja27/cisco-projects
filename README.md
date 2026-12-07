@@ -21,6 +21,7 @@ The app's SQLite database is `NetPulse-Hands-on-3/netpulse.db`. Requests use a S
 ## Verify
 
 ```bash
+cd NetPulse-Hands-on-3
 python -m pytest -q
 python -m examples.async_probe_demo
 python -m examples.sqlite_crud_demo
