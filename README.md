@@ -28,6 +28,7 @@ An alert is recorded only on an existing device's first online-to-offline transi
 ## Verify
 
 ```bash
+cd NetPulse-Hands-on-2
 python -m pytest -q
 python -m examples.async_probe_demo
 ```
